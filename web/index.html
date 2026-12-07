@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1019">
+  <title>符文大乱斗 · 复盘台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="符文大乱斗复盘台首页">
+      <span class="logo" aria-hidden="true"><i></i></span>
+      <span><strong>符文大乱斗</strong><small>英雄联盟手游 · 国服</small></span>
+    </a>
+    <div class="header-actions">
+      <label class="button ghost" for="import-json" tabindex="0" id="import-button">导入 JSON</label>
+      <input id="import-json" type="file" accept=".json,application/json" class="sr-only" tabindex="-1">
+      <button class="button primary" id="open-sync" type="button"><span aria-hidden="true">↻</span> 同步掌盟</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" aria-label="对局记录">
+      <div class="sidebar-head"><div><h2>对局记录</h2><p id="history-context"></p></div><span class="count" id="history-count"></span></div>
+      <div id="history" class="history"></div>
+      <button class="button ghost block" id="next-page" type="button" hidden>加载更多战绩</button>
+      <p class="history-status" id="history-status" role="status"></p>
+      <div class="sidebar-foot"><span class="connection-dot" aria-hidden="true"></span><span id="connection-state">未连接掌盟</span><button class="link" id="load-demo" type="button">查看演示</button></div>
+    </aside>
+    <main>
+      <div class="page-heading">
+        <div><h1>对局复盘</h1><p id="page-context">英雄联盟手游 · 国服符文大乱斗</p></div>
+        <div id="source-badge" class="badge"></div>
+      </div>
+      <p id="page-status" class="page-status" role="status" hidden></p>
+      <div id="dashboard"></div>
+    </main>
+  </div>
+
+  <dialog id="sync-dialog" aria-labelledby="sync-title">
+    <div class="dialog-title"><div><h2 id="sync-title">同步掌盟战绩</h2><p>只在本机使用登录会话。刷新页面或清除会话即可移除 Cookie。</p></div><button type="button" class="icon-button" id="close-sync" aria-label="关闭">×</button></div>
+    <label for="session-cookie" class="field">掌盟 Cookie</label>
+    <input type="password" id="session-cookie" autocomplete="off" spellcheck="false" placeholder="粘贴你有权使用的掌盟会话 Cookie">
+    <button class="link clear-cookie" id="clear-cookie" type="button">清除会话</button>
+    <div class="switch-group" aria-label="同步方式">
+      <button type="button" class="switch" id="role-mode" aria-pressed="true">按角色查战绩</button>
+      <button type="button" class="switch" id="link-mode" aria-pressed="false">按详情链接查单局</button>
+    </div>
+    <form id="role-form">
+      <label for="role-nick" class="field">手游角色昵称</label>
+      <div class="input-row"><input id="role-nick" maxlength="80" type="search" placeholder="输入掌盟中显示的角色昵称" required><button class="button primary" id="search-role" type="submit">搜索</button></div>
+      <div id="roles"></div>
+    </form>
+    <form id="link-form" hidden>
+      <label for="match-link" class="field">符文大乱斗详情链接</label>
+      <input id="match-link" type="url" maxlength="5000" placeholder="https://lolm.qq.com/…" required>
+      <button class="button primary block" id="load-link" type="submit">读取单局详情</button>
+    </form>
+    <p id="sync-status" role="status" class="dialog-status"></p>
+  </dialog>
+  <noscript>请开启 JavaScript 查看战绩。</noscript>
+</body>
+</html>
